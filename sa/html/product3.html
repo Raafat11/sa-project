@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Introduction to Algorithms</title>
+    <link rel="stylesheet" href="../css/css.css" />
+        <link rel="stylesheet" href="../font/css/all.min.css">
+
+</head>
+
+<body>
+    <header>
+        <h1>Introduction to Algorithms</h1>
+          <nav>
+            <a href="home.html">Home</a>
+            <a href="account.html">Account</a>
+            <a href="catalog.html">Catalog</a>
+            <a href="cart.html">Cart</a>
+            <a href="contact.html">Contact</a>
+            <a href="checkout.html">Checkout</a>
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <button><i class="fa fa-search"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="product">
+        <h2>Introduction to Algorithms (4th Edition)</h2>
+        <p><strong>Authors:</strong> Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein</p>
+        <p><strong>Edition:</strong> 4th Edition</p>
+        <p><strong>Publisher:</strong> The MIT Press</p>
+        <p><strong>Publication Date:</strong> April 5, 2022</p>
+        <p><strong>Language:</strong> English</p>
+        <p><strong>Print Length:</strong> 1312 pages</p>
+        <p><strong>ISBN-10:</strong> 026204630X</p>
+        <p><strong>ISBN-13:</strong> 978-0262046305</p>
+        <p><strong>Item Weight:</strong> 5.82 pounds</p>
+        <p><strong>Dimensions:</strong> 8.38 x 2.25 x 9.31 inches</p>
+        <p><strong>Best Sellers Rank:</strong> #35,580 in Books | #1 in Computer Algorithms | #2 in Programming Algorithms | #8 in Computer Programming Languages</p>
+        <p><strong>Customer Reviews:</strong> 4.4</p>
+
+
+        <h3>New for the Fourth Edition</h3>
+        <ul>
+            <li>New chapters on matchings in bipartite graphs, online algorithms, and machine learning</li>
+            <li>New material on topics including solving recurrence equations, hash tables, potential functions, and suffix arrays</li>
+            <li>140 new exercises and 22 new problems</li>
+            <li>Reader feedback–informed improvements to old problems</li>
+            <li>Clearer, more personal, and gender-neutral writing style</li>
+            <li>Color added to improve visual presentation</li>
+            <li>Notes, bibliography, and index updated to reflect developments in the field</li>
+            <li>Website with new supplementary material</li>
+            <li>Warning: Avoid counterfeit copies; buy only from reputable retailers</li>
+        </ul>
+
+        <h3>About the Authors</h3>
+        <p>
+            Thomas H. Cormen is Emeritus Professor of Computer Science at Dartmouth College. Charles E. Leiserson is Edwin Sibley Webster Professor in Electrical Engineering and Computer Science at MIT. Ronald L. Rivest is Institute Professor at MIT. Clifford Stein is Wai T. Chang Professor of Industrial Engineering and Operations Research, and of Computer Science at Columbia University.
+        </p>
+
+
+        <p><strong>Description:</strong>
+            Often considered the “Bible” of algorithms, this book is used in universities and advanced programming
+            courses all over the world. It covers algorithms in incredible depth—searching, sorting, dynamic
+            programming, graph theory, greedy techniques, data structures, NP-completeness, and so much more.
+            Despite its depth, it explains concepts clearly with illustrations, math proofs, examples, and pseudocode.
+            Whether you’re preparing for coding interviews, studying computer science, or building performance-critical
+            applications, this book is a must-have reference. It’s not a light read, but it’s one of the most valuable
+            resources in a programmer’s library.
+                        A comprehensive update of the leading algorithms text, with new material on matchings in bipartite graphs, online algorithms, machine learning, and other topics.<br><br>
+            Some books on algorithms are rigorous but incomplete; others cover masses of material but lack rigor. Introduction to Algorithms uniquely combines rigor and comprehensiveness. It covers a broad range of algorithms in depth, yet makes their design and analysis accessible to all levels of readers, with self-contained chapters and algorithms in pseudocode. Since the publication of the first edition, Introduction to Algorithms has become the leading algorithms text in universities worldwide as well as the standard reference for professionals. This fourth edition has been updated throughout.
+       
+        </p>
+
+        <p class="price"><strong>Price:</strong> $15.00</p>
+
+        <a class="btn add-to-cart" data-title="Introduction to Algorithms" data-author="Cormen, Rivest, Stein"
+            data-img="../pictures/41+aXH4mDbL._SX342_SY445_FMwebp_.webp" href="#">Add to Cart</a>
+    </section>
+    <script>
+        const addButtons = document.querySelectorAll('.add-to-cart');
+
+        addButtons.forEach(button => {
+            button.addEventListener('click', function (e) {
+                e.preventDefault();
+                const title = this.dataset.title;
+                const author = this.dataset.author;
+                const img = this.dataset.img;
+
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+                const existing = cart.find(item => item.title === title);
+                if (existing) {
+                    existing.quantity += 1;
+                } else {
+                    cart.push({ title, author, img, quantity: 1 });
+                }
+
+                localStorage.setItem('cart', JSON.stringify(cart));
+
+                alert(`${title} added to your cart!`);
+            });
+        });
+    </script>
+    <footer>
+        <p>© 2025 Book Store — All Rights Reserved</p>
+    </footer>
+
+</body>
+
+</html>

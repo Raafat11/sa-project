@@ -1,0 +1,116 @@
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+}
+body{
+    background-image:url('../pictures/vintage-books-stack-and-headphones-podium-bookcase-with-old-books-in-the-interior-bookstore-decoration-bookshelves-in-a-beige-and-white-color-background-3d-render-photo.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+    .form{
+   height: 600px;
+    width: 270px;
+    border-radius: 20px;
+    padding: 20px;
+    border: 2px beige solid; 
+    backdrop-filter:blur(20px);
+    background: transparent;
+    box-shadow: 10px 10px 10px beige;
+    margin: 100px auto;
+    position: relative;
+    }
+  .all{
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border: 2px solid white;
+    border-radius: 20px;
+    padding: 10px;
+    width: 100%;
+  }
+  .all input{
+    box-sizing: border-box;
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 8px;
+    border-radius: 20px; 
+  }
+
+ .sign{
+    text-align: center;
+    margin-top: 30px;
+    color: black;
+}
+.sign a {
+    font-weight: bold;
+    color: black;
+}
+.btn {
+    display: inline-block;      
+    width: 100%;                
+    text-align: center;
+    background-color: #000;      
+    color: #fff;                
+    padding: 12px 0;           
+    border-radius: 15px;         
+    text-decoration: none;
+    cursor: pointer;             
+    font-weight: bold;
+    transition: 0.3s all;
+    margin-top: 20px;           
+    border: none;               
+}
+
+.btn:hover {
+    background-color: #fff;      
+    color: #000;                
+    border: 1px solid #000;     
+}
+
+
+.gender{
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border: 2px solid white;
+    border-radius: 20px;
+    padding: 10px 50px ;
+    width: 100%;
+}
+.font1{
+    position: absolute;
+    right: 43px;
+    top: 355px;
+    color: black;
+}
+.font2{
+    position: absolute;
+    right: 43px;
+    top: 420px;
+    color: black;
+}
+.font3{
+ position: absolute;
+    right: 43px;
+    top: 106px;
+    color: black;
+}
+.font4{
+     position: absolute;
+    right: 43px;
+    top: 173px;
+    color: black;
+}
+.form2{
+ height: 350px;
+    width: 270px;
+    border-radius: 20px;
+    padding: 20px;
+    border: 2px beige solid; 
+    backdrop-filter:blur(20px);
+    background: transparent;
+    box-shadow: 10px 10px 10px beige;
+    margin: 250px auto;
+    position: relative;
+}

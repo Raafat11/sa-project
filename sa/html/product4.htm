@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Code Complete</title>
+    <link rel="stylesheet" href="../css/css.css" />
+        <link rel="stylesheet" href="../font/css/all.min.css">
+
+</head>
+
+<body>
+    <header>
+        <h1>Code Complete</h1>
+          <nav>
+            <a href="home.html">Home</a>
+            <a href="account.html">Account</a>
+            <a href="catalog.html">Catalog</a>
+            <a href="cart.html">Cart</a>
+            <a href="contact.html">Contact</a>
+            <a href="checkout.html">Checkout</a>
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <button><i class="fa fa-search"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="product">
+        <h2>Code Complete</h2>
+        <p><strong>Author:</strong> Steve McConnell</p>
+        <p><strong>Edition:</strong> 2nd Edition</p>
+        <p><strong>Publisher:</strong> Microsoft Press</p>
+        <p><strong>Publication Date:</strong> June 9, 2004</p>
+        <p><strong>Language:</strong> English</p>
+        <p><strong>Print Length:</strong> 960 pages</p>
+        <p><strong>ISBN-10:</strong> 0735619670</p>
+        <p><strong>ISBN-13:</strong> 978-0735619678</p>
+        <p><strong>Item Weight:</strong> 3.87 pounds</p>
+        <p><strong>Dimensions:</strong> 7.4 x 1.92 x 9 inches</p>
+        <p><strong>Part of Series:</strong> Developer Best Practices</p>
+        <p><strong>Best Sellers Rank:</strong> #41,019 in Books | #1 in Client-Server Networking Systems | #26 in Software Development | #42 in Computer Software</p>
+        <p><strong>Customer Reviews:</strong> 4.6</p>
+
+        <h3>From the Preface</h3>
+        <p>
+            My primary concern in writing this book has been to narrow the gap between the knowledge of industry gurus and professors on the one hand and common commercial practice on the other. Many powerful programming techniques hide in journals and academic papers for years before trickling down to the programming public.<br><br>
+            Although leading-edge software-development practice has advanced rapidly in recent years, common practice hasn't. Many programs are still buggy, late, and over budget, and many fail to satisfy the needs of their users. Because these practices aren't often reported outside the pages of highly specialized technical journals, however, most programming organizations aren't yet using them today. This handbook shortcuts the process, making key discoveries available to the average programmer now.<br><br>
+            – Steve McConnell
+        </p>
+
+        <h3>About the Author</h3>
+        <p>
+            Steve McConnell is recognized as one of the premier authors and voices in the development community. He is Chief Software Engineer of Construx Software and was the lead developer of Construx Estimate and of SPC Estimate Professional, winner of Software Development magazine's Productivity Award. He is the author of several books, including Code Complete and Rapid Development, both honored with Software Development magazine's Jolt Award.
+        </p>
+
+
+        <p><strong>Description:</strong>
+            "Code Complete" is a massive, comprehensive guide to writing high-quality software—from the smallest details
+            to large-scale architecture decisions.
+            The book dives into best practices in coding, naming, commenting, testing, refactoring, modularity, and
+            debugging. It brings together decades of research to explain what truly works in software development and
+            what doesn't.
+            It’s extremely practical and full of diagrams, examples, and real-world comparisons that show how to improve
+            code clarity and reduce bugs.
+            If you want to write professional-grade code and understand why certain coding techniques matter, this is
+            one of the best books ever written on the subject.
+        </p>
+
+        <p class="price"><strong>Price:</strong> $14.00</p>
+
+        <a class="btn add-to-cart" data-title="Code Complete" data-author="Steve McConnell"
+            data-img="../pictures/61MYY5PRibL._SY385_.jpg" href="#">Add to Cart</a>
+    </section>
+    <script>
+        const addButtons = document.querySelectorAll('.add-to-cart');
+
+        addButtons.forEach(button => {
+            button.addEventListener('click', function (e) {
+                e.preventDefault();
+                const title = this.dataset.title;
+                const author = this.dataset.author;
+                const img = this.dataset.img;
+
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+                const existing = cart.find(item => item.title === title);
+                if (existing) {
+                    existing.quantity += 1;
+                } else {
+                    cart.push({ title, author, img, quantity: 1 });
+                }
+
+                localStorage.setItem('cart', JSON.stringify(cart));
+
+                alert(`${title} added to your cart!`);
+            });
+        });
+    </script>
+    <footer>
+        <p>© 2025 Book Store — All Rights Reserved</p>
+    </footer>
+
+
+</body>
+
+</html>

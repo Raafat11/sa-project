@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Design Patterns</title>
+    <link rel="stylesheet" href="../css/css.css" />
+        <link rel="stylesheet" href="../font/css/all.min.css">
+
+</head>
+
+<body>
+    <header>
+        <h1>Design Patterns</h1>
+           <nav>
+            <a href="home.html">Home</a>
+            <a href="account.html">Account</a>
+            <a href="catalog.html">Catalog</a>
+            <a href="cart.html">Cart</a>
+            <a href="contact.html">Contact</a>
+            <a href="checkout.html">Checkout</a>
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <button><i class="fa fa-search"></i></button>
+            </div>
+        </nav>
+    </header>
+
+  <section class="product">
+        <h2>Design Patterns: Elements of Reusable Object-Oriented Software</h2>
+        <p><strong>Authors:</strong> Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides</p>
+        <p><strong>Edition:</strong> 1st Edition</p>
+        <p><strong>Publisher:</strong> Addison-Wesley Professional</p>
+        <p><strong>Publication Date:</strong> October 31, 1994</p>
+        <p><strong>Language:</strong> English</p>
+        <p><strong>Print Length:</strong> 416 pages</p>
+        <p><strong>ISBN-10:</strong> 0201633612</p>
+        <p><strong>ISBN-13:</strong> 978-0201633610</p>
+        <p><strong>Item Weight:</strong> 7.4 ounces</p>
+        <p><strong>Dimensions:</strong> 9.31 x 7.62 x 1.04 inches</p>
+        <p><strong>Best Sellers Rank:</strong> #18,315 in Books | #2 in Object-Oriented Design | #8 in Computer Science | #16 in Computer Software</p>
+        <p><strong>Customer Reviews:</strong> 4.7</p>
+
+        
+        <h3>Editorial Reviews</h3>
+        <p>
+            Design Patterns is a modern classic in the literature of object-oriented development, offering timeless and elegant solutions to common problems in software design. It describes patterns for managing object creation, composing objects into larger structures, and coordinating control flow between objects. This book provides numerous examples where using composition rather than inheritance can improve reusability and flexibility of code. <br><br>
+            Many reviewers praise it as insightful, elegantly written, and foundational for object-oriented programming. It’s a must-read for serious software developers seeking reusable and modular designs.
+        </p>
+
+        <p><strong>Description:</strong>
+            This book introduced the world to the famous "Gang of Four" design patterns — foundational solutions to
+            common software design problems.
+            It explains 23 essential patterns such as Singleton, Factory, Observer, Adapter, Decorator, and many more.
+            Each pattern is explained with UML diagrams, object-oriented principles, real examples, and use cases.
+            The book helps developers create reusable, flexible, and scalable code by rethinking how classes interact.
+            If you're serious about object-oriented programming, system design, or building large applications, this
+            book is mandatory and will completely change the way you design software. </p>
+
+        <p class="price"><strong>Price:</strong> $18.00</p>
+
+        <a class="btn add-to-cart" data-title="Design Patterns" data-author="Gamma, Helm, Johnson & Vlissides"
+            data-img="../pictures/41l2KFHRcFL._SY445_SX342_FMwebp_.webp" href="#">Add to Cart</a>
+    </section>
+    <script>
+        const addButtons = document.querySelectorAll('.add-to-cart');
+
+        addButtons.forEach(button => {
+            button.addEventListener('click', function (e) {
+                e.preventDefault();
+                const title = this.dataset.title;
+                const author = this.dataset.author;
+                const img = this.dataset.img;
+
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+                const existing = cart.find(item => item.title === title);
+                if (existing) {
+                    existing.quantity += 1;
+                } else {
+                    cart.push({ title, author, img, quantity: 1 });
+                }
+
+                localStorage.setItem('cart', JSON.stringify(cart));
+
+                alert(`${title} added to your cart!`);
+            });
+        });
+    </script>
+    <footer>
+        <p>© 2025 Book Store — All Rights Reserved</p>
+    </footer>
+
+
+</body>
+
+</html>

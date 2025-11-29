@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>The Pragmatic Programmer</title>
+    <link rel="stylesheet" href="../css/css.css" />
+        <link rel="stylesheet" href="../font/css/all.min.css">
+
+</head>
+
+<body>
+    <header>
+        <h1>The Pragmatic Programmer</h1>
+          <nav>
+            <a href="home.html">Home</a>
+            <a href="account.html">Account</a>
+            <a href="catalog.html">Catalog</a>
+            <a href="cart.html">Cart</a>
+            <a href="contact.html">Contact</a>
+            <a href="checkout.html">Checkout</a>
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <button><i class="fa fa-search"></i></button>
+            </div>
+        </nav>
+    </header>
+
+     <section class="product">
+        <h2>The Pragmatic Programmer: Your Journey To Mastery, 20th Anniversary Edition</h2>
+        <p><strong>Authors:</strong> Andy Hunt, Dave Thomas</p>
+        <p><strong>Edition:</strong> 2nd Edition</p>
+        <p><strong>Publisher:</strong> Addison-Wesley Professional</p>
+        <p><strong>Publication Date:</strong> September 13, 2019</p>
+        <p><strong>Language:</strong> English</p>
+        <p><strong>Print Length:</strong> 352 pages</p>
+        <p><strong>ISBN-10:</strong> 0135957052</p>
+        <p><strong>ISBN-13:</strong> 978-0135957059</p>
+        <p><strong>Dimensions:</strong> 7.55 x 0.99 x 9.4 inches</p>
+        <p><strong>Item Weight:</strong> 1.71 pounds</p>
+        <p><strong>Best Sellers Rank:</strong> #6,951 in Books | #1 in Software Testing | #1 in Software Design & Engineering | #2 in Software Development</p>
+        <p><strong>Customer Reviews:</strong> 4.8</p>
+
+        <h3>Editorial Reviews</h3>
+        <p>"To participate in the next generation of professional product delivery you have to be pragmatic but disciplined..." –Ken Schwaber</p>
+        <p>"Picking adjectives is hard work. In The Pragmatic Programmer, Dave and Andy set the tone..." –Kent Beck</p>
+        <p>"Some say that with The Pragmatic Programmer, Andy and Dave captured lightning in a bottle..." ―VM (Vicky) Brasseur</p>
+        <p>"If you want your software to be easy to modernize and maintain, keep a copy of The Pragmatic Programmer close..." ―Andrea Goulet</p>
+        <p>"The Pragmatic Programmer is the one book I can point to that completely dislodged the existing trajectory of my career..." ―Obie Fernandez</p>
+        <p>"First-time readers can look forward to an enthralling induction into the modern world of software practice..." ―David A. Black</p>
+        <p>"I have an old paper copy of the original Pragmatic Programmer on my bookshelf..." ―Sandy Mamoli</p>
+
+        <p class="price"><strong>Price:</strong> $14.00</p>
+
+        <a class="btn add-to-cart" data-title="The Pragmatic Programmer" data-author="Andrew Hunt & David Thomas"
+            data-img="../pictures/911WvX7M98L._SY385_.jpg" href="#">Add to Cart</a>
+    </section>
+    <script>
+        const addButtons = document.querySelectorAll('.add-to-cart');
+
+        addButtons.forEach(button => {
+            button.addEventListener('click', function (e) {
+                e.preventDefault();
+                const title = this.dataset.title;
+                const author = this.dataset.author;
+                const img = this.dataset.img;
+
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+                const existing = cart.find(item => item.title === title);
+                if (existing) {
+                    existing.quantity += 1;
+                } else {
+                    cart.push({ title, author, img, quantity: 1 });
+                }
+
+                localStorage.setItem('cart', JSON.stringify(cart));
+
+                alert(`${title} added to your cart!`);
+            });
+        });
+    </script>
+<footer>
+        <p>© 2025 Book Store — All Rights Reserved</p>
+    </footer>
+
+</body>
+
+</html>

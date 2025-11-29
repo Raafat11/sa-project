@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout</title>
+    <link rel="stylesheet" href="../css/cart.css" />
+    <link rel="stylesheet" href="../font/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>Checkout</h1>
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="account.html">Account</a>
+            <a href="catalog.html">Catalog</a>
+            <a href="cart.html">Cart</a>
+            <a href="contact.html">Contact</a>
+            <a href="checkout.html">Checkout</a>
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <button><i class="fa fa-search"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="checkout">
+        <h2>Review Your Order</h2>
+        <div id="checkout-items"></div>
+        <p><strong>Total: $<span id="checkout-total">0</span></strong></p>
+
+        <h2>Payment Details</h2>
+        <form id="payment-form">
+            <input type="text" placeholder="Cardholder Name" required>
+            <input type="text" placeholder="Card Number" required>
+            <input type="text" placeholder="Expiry Date (MM/YY)" required>
+            <input type="text" placeholder="CVV" required>
+            <button type="submit" class="btn">Pay Now</button>
+        </form>
+    </section>
+
+    <script>
+        const checkoutItemsDiv = document.getElementById('checkout-items');
+        const checkoutTotal = document.getElementById('checkout-total');
+        const paymentForm = document.getElementById('payment-form');
+
+        function renderCheckout() {
+            checkoutItemsDiv.innerHTML = '';
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let total = 0;
+
+            if(cart.length === 0) {
+                checkoutItemsDiv.innerHTML = "<p>Your cart is empty.</p>";
+                checkoutTotal.textContent = '0';
+                return;
+            }
+
+            cart.forEach(item => {
+                total += item.quantity * (item.price || 10);
+                const div = document.createElement('div');
+                div.innerHTML = `
+                    <p>${item.title} - ${item.author} | Quantity: ${item.quantity} | Price: $${item.price || 10}</p>
+                `;
+                checkoutItemsDiv.appendChild(div);
+            });
+
+            checkoutTotal.textContent = total.toFixed(2);
+        }
+
+        renderCheckout();
+
+        paymentForm.addEventListener('submit', function(e){
+            e.preventDefault();
+            alert("Payment Successful! Thank you for your purchase.");
+            localStorage.removeItem('cart');
+            window.location.href = 'home.html';
+        });
+    </script>
+</body>
+</html>
